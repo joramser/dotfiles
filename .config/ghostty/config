@@ -8,3 +8,4 @@ window-padding-y = 8
 auto-update = download
 macos-icon = paper
 macos-titlebar-style = hidden
+confirm-close-surface = false
