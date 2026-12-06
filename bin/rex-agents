@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# rex-agents — roll-up of every Claude worker in a Rex session.
+# usage: rex-agents [SESSION] [--json]     (default: the session this pane is in)
+# One row per block: tab label, block id, agent state, blocked kind, cwd, age.
+set -euo pipefail
+session=""; json=0
+for a in "$@"; do case "$a" in --json) json=1 ;; *) session="$a" ;; esac; done
+[ -n "$session" ] || session=$(rex whoami --json | jq -er .session_id) || { echo "not inside Rex: pass a session" >&2; exit 2; }
+
+view=$(rex session inspect "$session" --json)
+rows=$(printf '%s' "$view" | jq -c '.windows[] | . as $w | .layers[].blocks[]
+  | {window_id:$w.window_id, tab:$w.label, block_id:.block_id}')
+
+out=$(while IFS= read -r row; do
+  [ -n "$row" ] || continue
+  b=$(jq -r .block_id <<<"$row")
+  st=$(rex block call -s "$session" -b "$b" program_status 2>/dev/null || echo '{}')
+  pr=$(rex block call -s "$session" -b "$b" process 2>/dev/null || echo '{}')
+  jq -c --argjson st "$st" --argjson pr "$pr" '. + {
+      app: ($st.records[0].effective_app // null),
+      state: ($st.records[0].state // "none"),
+      kind: ($st.records[0].kind // null),
+      updated_at: ($st.records[0].updated_at // null),
+      cwd: ($pr.foreground.cwd // $pr.child.cwd // null),
+      running: ($pr.foreground.name // $pr.child.name // null)}' <<<"$row"
+done <<<"$rows" | jq -s '.')
+
+if [ "$json" = 1 ]; then printf '%s\n' "$out"; exit 0; fi
+printf '%s' "$out" | jq -r '.[] | [.tab, .state + (if .kind then "/"+.kind else "" end),
+  (.running // "-"), ((.cwd // "-") | sub("^/Users/[^/]+/"; "~/")), (.block_id | .[-8:])] | @tsv' \
+  | column -t -s $'\t'

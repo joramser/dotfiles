@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# rex-watch — one line per worker state change worth waking for. Run it under Claude's
+# Monitor tool (or any pipe) from the orchestrator.
+# usage: rex-watch [-d] [SESSION]      (default session: the one this pane is in)
+# Emits:  <tab label> <state>[/<kind>]     for blocked and error. -d adds done (every finished turn,
+#         which for a worker waiting on its PR is every time it goes back to waiting: noisy).
+# Skips this session's own block ($REX_BLOCK), so the watcher never reports its caller.
+set -euo pipefail
+states='"blocked","error"'
+[ "${1:-}" = "-d" ] && { states='"blocked","done","error"'; shift; }
+session="${1:-$(rex whoami --json | jq -er .session_id)}" || { echo "not inside Rex: pass a session" >&2; exit 2; }
+self="${REX_BLOCK:-}"
+
+exec rex events -s "$session" --json | jq --unbuffered -r --arg self "$self" '
+  select(.payload.event.type == "block_event"
+     and .payload.event.payload.name == "program_status_changed")
+  | .payload.event.payload
+  | select(.block_id != $self)
+  | select(.payload.record.state | IN('"$states"'))
+  | [.block_id, .payload.record.state, (.payload.record.kind // "")] | @tsv' \
+| while IFS=$'\t' read -r block state kind; do
+    tab=$(rex session inspect "$session" --json 2>/dev/null | jq -r --arg b "$block" \
+      '.windows[] | select(any(.layers[].blocks[]; .block_id == $b)) | .label' | head -1)
+    printf '%s %s%s\n' "${tab:-$block}" "$state" "${kind:+/$kind}"
+  done

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# rex-urls — pick a link from a pane's scrollback with fzf and open it (tmux-fzf-url for Rex).
+# Finds plain URLs and labelled hyperlinks (text whose address is hidden behind it, OSC 8).
+# usage: rex-urls [--list] BLOCK       --list prints "label<TAB>url" lines (newest first)
+set -euo pipefail
+PATH="$PATH:/opt/homebrew/bin:$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+list=0; [ "${1:-}" = "--list" ] && { list=1; shift; }
+block="${1:?usage: rex-urls [--list] BLOCK}"
+
+links() {
+  # vt format keeps the OSC 8 sequences that carry the hidden addresses.
+  rex capture -b "$block" --format=vt --trim --unwrap | python3 -I -c '
+import re, sys
+text = sys.stdin.read()
+OSC8 = re.compile(r"\x1b\]8;[^;\x07\x1b]*;([^\x07\x1b]*)(?:\x07|\x1b\\)(.*?)\x1b\]8;;(?:\x07|\x1b\\)", re.S)
+CSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b.")
+PLAIN = re.compile(r"https?://[^\]\[\s<>\"\x27`{}|\\^\x1b]+")
+items = []
+def strip(s): return CSI.sub("", s)
+pos = 0
+for m in OSC8.finditer(text):
+    items += [(u, None) for u in map(lambda x: x.rstrip(".,;:!?)"), PLAIN.findall(strip(text[pos:m.start()])))]
+    items.append((m.group(1), strip(m.group(2)).strip()))
+    pos = m.end()
+items += [(u.rstrip(".,;:!?)"), None) for u in PLAIN.findall(strip(text[pos:]))]
+seen = {}
+for url, label in reversed(items):          # newest first; a labelled link wins over a plain repeat
+    if not url.startswith(("http://", "https://")): continue
+    if url not in seen or (label and not seen[url]): seen[url] = label
+for url, label in seen.items():
+    print((label + "  ·  " + url if label and label != url else url) + "\t" + url)
+'
+}
+
+if [ "$list" = 1 ]; then links; exit 0; fi
+url=$(links | fzf --reverse --no-sort --delimiter=$'\t' --with-nth=1 --prompt='open link > ' --height=100% | cut -f2) || exit 0
+[ -n "$url" ] && open "$url"
