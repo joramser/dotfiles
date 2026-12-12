@@ -4,10 +4,10 @@ rex.bind("ctrl+cmd+n", "session.next")
 rex.bind("shift+cmd+r", "session.rename")
 rex.bind("ctrl+cmd+r", "client.tab.rename")
 
--- GitHub dashboard: ghui in a floating pane covering most of the window (was Herdr's popup).
+-- Run ghui through mise even when the popup skips shell initialization.
 rex.action{
   name = "github_dashboard",
-  title = "GitHub Dashboard",
+  title = "ghui",
   category = "Agents",
   run = function(ctx)
     rex.session.new_layer{
@@ -16,7 +16,7 @@ rex.action{
       layout = { block = {
         flavor = "com.superlogical.terminal.shell",
         label = "ghui",
-        options = { command = { "ghui" } },
+        options = { command = { "mise", "exec", "--", "ghui" } },
       } },
     }
   end,

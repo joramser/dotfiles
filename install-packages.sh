@@ -31,7 +31,3 @@ brew install font-iosevka
 echo "Installing mise-managed tools..."
 
 mise install
-
-echo "Installing gh extensions..."
-
-gh extension install dlvhdr/gh-dash

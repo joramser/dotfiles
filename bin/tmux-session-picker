@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 priority=("default")
-hidden=("gh-dash")
+hidden=("ghui")
 
 current_session=$(tmux display-message -p '#S')
 sessions=$(tmux list-sessions -F '#S')
