@@ -27,6 +27,9 @@ autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 alias zz="zed ."
 alias gb="gh browse"
 alias hd="hunk diff"
+alias bu="brew upgrade"
+alias zd="z dotfiles"
+alias ..="cd .."
 
 ## Eza
 alias ls="eza --almost-all --icons=always --oneline"

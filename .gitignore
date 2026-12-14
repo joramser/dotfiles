@@ -16,6 +16,7 @@
 .env
 .env.local
 .zshrc.local
+.config/zsh/local.zsh
 
 # Temporary files
 *.tmp
