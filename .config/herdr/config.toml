@@ -32,7 +32,7 @@ last_pane = "prefix+;"
 [[keys.command]]
 key = "prefix+shift+g"
 type = "popup"
-command = "mise exec -- ghui"
+command = "ghui"
 description = "ghui"
 width = "90%"
 height = "90%"

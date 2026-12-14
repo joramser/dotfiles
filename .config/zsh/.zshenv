@@ -4,6 +4,7 @@ export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+export PATH="$HOME/.local/bin:$XDG_DATA_HOME/mise/shims:$PATH"
 
 # Tools configuration to respect XDG_*_HOME
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"

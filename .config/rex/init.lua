@@ -4,7 +4,7 @@ rex.bind("ctrl+cmd+n", "session.next")
 rex.bind("shift+cmd+r", "session.rename")
 rex.bind("ctrl+cmd+r", "client.tab.rename")
 
--- Run ghui through mise even when the popup skips shell initialization.
+-- GitHub dashboard: ghui in a floating pane covering most of the window.
 rex.action{
   name = "github_dashboard",
   title = "ghui",
@@ -16,7 +16,7 @@ rex.action{
       layout = { block = {
         flavor = "com.superlogical.terminal.shell",
         label = "ghui",
-        options = { command = { "mise", "exec", "--", "ghui" } },
+        options = { command = { "ghui" } },
       } },
     }
   end,
