@@ -20,6 +20,7 @@ brew install modem-dev/tap/hunk
 
 brew install zed
 brew install ghostty
+brew install rex-app
 brew install raycast
 brew install --cask nikitabobko/tap/aerospace
 brew install homerow
