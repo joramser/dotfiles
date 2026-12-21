@@ -55,6 +55,7 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadCorner
 ## Control Center
 defaults write com.apple.controlcenter.plist BatteryShowPercentage -bool true
 defaults write com.apple.Spotlight "NSStatusItem VisibleCC Item-0" -bool false
+defaults write com.apple.menuextra.clock ShowDayOfWeek -bool false
 
 ## Per-host settings
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryClick -bool true
