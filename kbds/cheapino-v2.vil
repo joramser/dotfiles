@@ -22,7 +22,7 @@
         "KC_J",
         "KC_K",
         "KC_L",
-        "KC_NO",
+        "M1",
         "LSFT_T(KC_BSPACE)",
         -1,
         -1,
@@ -155,7 +155,7 @@
         -1,
         -1,
         -1,
-        "KC_NO",
+        "KC_PGUP",
         "OSM(MOD_LGUI)",
         "OSM(MOD_LALT)",
         "OSM(MOD_LCTL)",
@@ -169,7 +169,7 @@
         -1,
         -1,
         -1,
-        "KC_NO",
+        "KC_PGDOWN",
         "KC_QUOTE",
         "LSFT(KC_QUOTE)",
         "KC_GRAVE",
@@ -1254,11 +1254,15 @@
   "layout_options": -1,
   "macro": [
     [
-      ["down", "KC_LSHIFT", "KC_LALT"],
-      ["tap", "KC_SLASH"],
-      ["up", "KC_LALT", "KC_LSHIFT"]
+      ["down", "KC_LGUI", "KC_LSHIFT"],
+      ["tap", "KC_SPACE"],
+      ["up", "KC_LSHIFT", "KC_LGUI"]
     ],
-    [],
+    [
+      ["down", "KC_LALT", "KC_LCTRL"],
+      ["tap", "KC_R"],
+      ["up", "KC_LALT", "KC_LCTRL"]
+    ],
     [],
     [],
     [],
