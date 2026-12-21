@@ -3,9 +3,21 @@ set -eu
 
 DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+launch_agent() {
+  label=$1
+  launch_agent_dir="$HOME/Library/LaunchAgents"
+  launch_agent_path="$launch_agent_dir/$label.plist"
+
+  mkdir -p "$launch_agent_dir"
+  launchctl bootout "gui/$(id -u)" "$launch_agent_path" >/dev/null 2>&1 || true
+  cp "$DOTFILES_DIR/LaunchAgents/$label.plist" "$launch_agent_path"
+  launchctl bootstrap "gui/$(id -u)" "$launch_agent_path"
+}
+
 ## Screenshots folder
 mkdir -p "$HOME/Screenshots"
 defaults write com.apple.screencapture location "$HOME/Screenshots"
+defaults write com.apple.screencapture target-screenshot clipboard
 
 ## Dock
 defaults write com.apple.dock autohide -bool true
@@ -36,13 +48,7 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 defaults write com.apple.symbolichotkeys.plist AppleSymbolicHotKeys -dict-add 64 "{enabled = 0;}" # Disable Spotlight
 
 ## Keyboard — remap Caps Lock to Control (persistent via LaunchAgent)
-launch_agent_dir="$HOME/Library/LaunchAgents"
-launch_agent_path="$launch_agent_dir/com.local.KeyRemapping.plist"
-
-mkdir -p "$launch_agent_dir"
-launchctl bootout "gui/$(id -u)" "$launch_agent_path" >/dev/null 2>&1 || true
-cp "$DOTFILES_DIR/LaunchAgents/com.local.KeyRemapping.plist" "$launch_agent_path"
-launchctl bootstrap "gui/$(id -u)" "$launch_agent_path"
+launch_agent com.local.KeyRemapping
 
 ## Trackpad
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
