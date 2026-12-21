@@ -37,6 +37,7 @@ config "ghostty/config"
 config "herdr/config.toml"
 config "homebrew/trust.json"
 config "mise/config.toml"
+config "neru/config.toml"
 config "rex/init.lua"
 config "tmux/tmux.conf"
 

@@ -4,5 +4,8 @@
     "modem-dev/tap",
     "nikitabobko/tap",
     "oven-sh/bun"
+  ],
+  "trustedcasks": [
+    "y3owk1n/tap/neru"
   ]
 }

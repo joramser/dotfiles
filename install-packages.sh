@@ -23,7 +23,7 @@ brew install ghostty
 brew install rex-app
 brew install raycast
 brew install --cask nikitabobko/tap/aerospace
-brew install homerow
+brew install --cask y3owk1n/tap/neru
 brew install helium-browser
 
 brew install font-jetbrains-mono-nerd-font
