@@ -495,27 +495,27 @@ local settings: OmniWMSettings = {
             id = "workspaceBackAndForth",
         },
         {
-            binding = "Option+Shift+Right Arrow",
+            binding = "Control+Option+L",
             id = "switchWorkspace.next",
         },
         {
-            binding = "Option+Shift+Left Arrow",
+            binding = "Control+Option+H",
             id = "switchWorkspace.previous",
         },
         {
-            binding = "Option+Left Arrow",
+            binding = "Option+H",
             id = "focus.left",
         },
         {
-            binding = "Option+Down Arrow",
+            binding = "Option+J",
             id = "focus.down",
         },
         {
-            binding = "Option+Up Arrow",
+            binding = "Option+K",
             id = "focus.up",
         },
         {
-            binding = "Option+Right Arrow",
+            binding = "Option+L",
             id = "focus.right",
         },
         {
@@ -623,19 +623,19 @@ local settings: OmniWMSettings = {
             id = "moveColumnToWorkspace.8",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Shift+H",
             id = "move.left",
         },
         {
-            binding = "Option+Shift+Down Arrow",
+            binding = "Option+Shift+J",
             id = "move.down",
         },
         {
-            binding = "Option+Shift+Up Arrow",
+            binding = "Option+Shift+K",
             id = "move.up",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Shift+L",
             id = "move.right",
         },
         {
@@ -1267,7 +1267,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
+            binding = "Option+Slash",
             id = "toggleWorkspaceLayout",
         },
         {
