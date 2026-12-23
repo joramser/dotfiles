@@ -48,7 +48,7 @@ config "zed/settings.json"
 config "zed/keymap.json"
 
 # Scripts
-for script in "$repo_dir"/bin/*; do
+for script in "$repo_dir"/bin/* "$repo_dir"/bin/*/*; do
   [ -f "$script" ] || continue
   link "$script" "$HOME/.local/bin/$(basename "$script")"
 done
