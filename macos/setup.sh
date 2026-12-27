@@ -63,6 +63,9 @@ defaults write com.apple.controlcenter.plist BatteryShowPercentage -bool true
 defaults write com.apple.Spotlight "NSStatusItem VisibleCC Item-0" -bool false
 defaults write com.apple.menuextra.clock ShowDayOfWeek -bool false
 
+# Menu Bar
+defaults -container com\.apple.MenuBar write com\.apple.MenuBar MenuBarShowMenuItemsOnHover -bool true
+
 ## Per-host settings
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryClick -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -bool true
