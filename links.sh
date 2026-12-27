@@ -41,6 +41,7 @@ config "neru/config.toml"
 config "omniwm/settings.luau"
 config "omniwm/shell/shell.luau"
 config "rex/init.lua"
+config "starship.toml"
 config "tmux/tmux.conf"
 
 # Editors

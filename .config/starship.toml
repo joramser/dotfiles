@@ -1,0 +1,14 @@
+# Keep the default module order, with Git status immediately after the branch.
+format = """\
+  $username$hostname$localip$shlvl$singularity$kubernetes$nats\
+  $directory$vcsh$fossil_branch$fossil_metrics\
+  ($git_branch$git_status )\
+  $all\
+  """
+
+[git_branch]
+format = 'on [$symbol$branch(:$remote_branch)]($style)'
+
+[git_status]
+format = '[$modified]($style)'
+modified = '*'
